@@ -1,0 +1,27 @@
+name: Formal Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  z3-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+
+      - name: I4 (policy necessity)
+        run: z3 z3/i4_policy.smt2 | grep -q "unsat"
+
+      - name: I7 (concentration detection)
+        run: z3 z3/i7_concentration.smt2 | grep -q "unsat"
+
+      - name: I8 (bribery unprofitability)
+        run: z3 z3/i8_bribery.smt2 | grep -q "unsat"
