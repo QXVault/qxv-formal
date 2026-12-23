@@ -104,3 +104,18 @@ coqc coq/commit_future_sound.v
 - Master document: [qxv-docs](https://github.com/QXVault/qxv-docs)
 - Contracts: [qxv-contracts](https://github.com/QXVault/qxv-contracts)
 
+
+## Apalache bounded checks (2026-12-23)
+
+~~~text
+$ apalache-mc check --inv=Invariant --length=3 tla/i1_balance.tla
+...
+Checker reports no error up to computation length 3
+EXITCODE: OK
+~~~
+
+**I1** — `NoError` up to length 3. **Bounded** model check (not unbounded proof). Full unbounded proof requires TLAPS or Coq (Stage 1+).
+
+**I5, I6** — models written, not run yet (need Snowcat type annotations + length tuning).
+
+Setup (Windows): Java 25 via `choco install temurin25 -y`; Apalache 0.62.4 manually from GitHub releases into `C:\apalache\apalache-0.62.4\bin`; add to PATH. Apalache requires type annotations for all CONSTANTS and VARIABLES. Use `--length=3` (length=10 explodes on state space). `_apalache-out/` — gitignored.
