@@ -8,7 +8,7 @@ Formal verification for **QXV — Quantum X Vault**: TLA+, Coq, Z3.
 
 | # | Invariant | Tool | Status |
 |---|-----------|------|--------|
-| I1 | Balance preservation | TLA+ / Apalache | 🟡 model written, run pending |
+| I1 | Balance preservation | TLA+ / Apalache | 🟢 **bounded OK (length=3)** — Apalache NoError; unbounded proof — Stage 1+ |
 | I2 | Non-disclosure + single reveal | Coq / Lean | 🟡 lemma skeleton |
 | I3 | Seed unpredictability | TLA+ + Z3 | 🟡 model written |
 | I4 | Policy necessity | Z3 (SMT) | ✅ **unsat** |
@@ -103,3 +103,4 @@ coqc coq/commit_future_sound.v
 
 - Master document: [qxv-docs](https://github.com/QXVault/qxv-docs)
 - Contracts: [qxv-contracts](https://github.com/QXVault/qxv-contracts)
+

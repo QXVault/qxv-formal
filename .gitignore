@@ -5,3 +5,8 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# Apalache output
+_apalache-out/
+*.out
+
