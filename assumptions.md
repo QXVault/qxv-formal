@@ -70,3 +70,4 @@ The following are explicitly outside the formal threat model:
 - Compromise of SHA-3 (assumption A2).
 - Partner network compromise (mitigated by multisig and reserves).
 - Regulatory prohibitions in specific jurisdictions (mitigated by jurisdiction selection).
+
